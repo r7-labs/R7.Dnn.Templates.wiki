@@ -3,7 +3,7 @@
 The deployment project template use MSBuild to create install packages and deploy files to DNN install location,
 but due to template engine limitations it will require some changes to be made manually in a project file.
 
-1. Open deployment project file (e.g. `Deploy.csproj`) in a text editor, replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag with the following code:
+1. Open deployment project file (e.g. `Deploy.csproj`) in a text editor, replace `<Import Project="../packages/.../MSBuild.Community.Tasks.Targets" />` tag with the following code:
 
 ```XML
 <!-- Begin snippet -->
@@ -65,28 +65,29 @@ but due to template engine limitations it will require some changes to be made m
 
 ## Testing deployment project setup
 
-1. Switch to "Release" configuration and execute "Build All" command. 
+1. Switch to *Release* configuration and execute *Build All* command. 
    After this in a `bin/Deploy` folder of deployment project you should find a `.zip` archive with install package.
 
-2. Switch to "Debug" configuration and execute "Build All" command. This will invoke local deployment script, 
-   which will copy new binaries and required resource files (such as `.ascx`, '.js', etc.) to DNN install location.
+2. Switch to *Debug* configuration and execute *Build All* command. This will invoke local deployment script, 
+   which will copy new binaries and required resource files (such as `.ascx`, `.cshtml`, `.resx`, `.js`, `.png` etc.)
+   to your DNN install location.
 
 ## Initial setup of DNN installation
 
 1. Module projects require *R7.Dnn.Extensions* library installed. Get install package from 
-  [here](https://github.com/roman-yagodin/R7.Dnn.Extensions/releases), go to your website's 
-  *Host > Extensions* and install it.
+   [here](https://github.com/roman-yagodin/R7.Dnn.Extensions/releases), go to *Host > Extensions*
+   on your DNN website and install it.
 
 2. Then install your newly created extension from install package in the same way.
 
 ## Further development
 
-* Use "Debug" configuration to do local deploy after making code changes, then update your site in a browser 
+* Use *Debug* configuration to do local deploy after making code changes, then update your site in a browser 
   to trigger recompilation.
 
-* Use "Release" configuration to build install package.
+* Use *Release* configuration to build install package.
 
-* If you added custom build commands, you can invoke "Re-deploy assets" command to deploy modified project files
+* If you added custom build commands, you can invoke *Re-deploy assets* command to deploy modified project files
   to DNN install, excluding binaries. This will save you a bunch of time.
 
 ## Extending solution
