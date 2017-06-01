@@ -1,4 +1,4 @@
-# Initial setup of deploy project
+## Initial setup of deploy project
 
 This template uses MSBuild to create install packages and deploy files locally,
 but due to template engine limitations it will require some changes 
@@ -66,7 +66,7 @@ Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag
 <!-- End snippet -->
 ```
 
-# Testing deployment project setup
+## Testing deployment project setup
 
 1. Switch to "Release" configuration and execute "Build All" command. 
    After this in a `${ProjectName}/bin/Deploy` folder you should find a `.zip` archive with install package.
@@ -74,14 +74,14 @@ Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag
 2. Switch to "Debug" configuration and execute "Build All" command. This will invoke local deploy script, 
    which will copy new binaries and required resource files (such as `.ascx`, '.js', etc.) to DNN install location.
 
-# Initial setup of DNN installation
+## Initial setup of DNN installation
 
 1. Module projects require *R7.Dnn.Extensions* library installed. Get install package from [here](https://github.com/roman-yagodin/R7.Dnn.Extensions/releases),
    go to your website's *DNN > Host > Extensions* and install it.
 
 2. Then install your newly created extension from `${SolutionName}-00.01.00-Install.Release.zip` package in the same way.
 
-# Further development
+## Further development
 
 * Use "Debug" configuration to do local deploy after making code changes, then update your site in a browser 
   to trigger recompilation.
@@ -91,7 +91,7 @@ Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag
 * If you added custom build commands, you can invoke "Re-deploy assets" command to deploy modified project files
   to DNN install, excluding binaries. This provide much faster
 
-# Extending solution
+## Extending solution
 
 Current scripts automatically able to add all DNN projects inside solution into a single install package 
 and provide local deploy of required files. The general idea behind that is that all projects in the solution is very dependant.
@@ -107,6 +107,6 @@ If you add new DNN extension to your solution using *R7.Dnn.Templates*, you prob
    generally, it's `license.htm` and `releaseNotes.htm`) contents into the similar files from `${SolutionName}`
    main extension project.
 
-# General tips
+## General tips
 
 * If `.targets` files changed manually, you probably need to unload/reload deployment project.
