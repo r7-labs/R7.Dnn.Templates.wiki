@@ -27,7 +27,7 @@ but due to template engine limitations it will require some changes to be made m
 
 5. Optionally, to enable custom build commands from deployment project context menu, insert following code
    inside the `<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">` tag
-   in the project file (replace {{SolutionName}} with name of your solution):
+   in the project file (replace `{{SolutionName}}` with the name of your solution):
 
 ```XML
 <!-- Begin snippet -->
