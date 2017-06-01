@@ -8,7 +8,7 @@ to be made manually in the project file.
 
 Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag with the following code:
 
-```
+```MSBuild
 <!-- Begin snippet -->
 <Import Project="__Settings.targets" />
 <Import Project="__Defaults.targets" />
@@ -32,7 +32,7 @@ Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag
    inside the `<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">` tag
    in the `${ProjectName}.csproj`:
 
-```
+```XML
 <!-- Begin snippet -->
 <CustomCommands>
     <CustomCommands>
