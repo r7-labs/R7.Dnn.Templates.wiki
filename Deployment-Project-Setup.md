@@ -27,7 +27,7 @@ but due to template engine limitations it will require some changes to be made m
 
 5. Optionally, to enable custom build commands from deployment project context menu, insert following code
    inside the `<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">` tag
-   in the project file (replace [[SolutionName]] with name of your solution):
+   in the project file (replace {{SolutionName}} with name of your solution):
 
 ```XML
 <!-- Begin snippet -->
@@ -36,22 +36,22 @@ but due to template engine limitations it will require some changes to be made m
         <Command>
 	    <type>Custom</type>
 	    <name>Build Only</name>
-	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableAfterBuild=false ../[[SolutionName]].sln</command>
+	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableAfterBuild=false ../{{SolutionName}}.sln</command>
         </Command>
         <Command>
 	    <type>Custom</type>
 	    <name>Do Local Deploy</name>
-	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=false /p:EnableInstallPackage=false /p:EnableLocalDeploy=true ../[[SolutionName]].sln</command>
+	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=false /p:EnableInstallPackage=false /p:EnableLocalDeploy=true ../{{SolutionName}}.sln</command>
 	</Command>
         <Command>
 	    <type>Custom</type>
 	    <name>Make Install Package</name>
-            <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=true /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
+            <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=true /p:EnableLocalDeploy=false ../{{SolutionName}}.sln</command>
 	</Command>
 	<Command>
 	    <type>Custom</type>
 	    <name>Run Tests</name>
-	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=false /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
+	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=false /p:EnableLocalDeploy=false ../{{SolutionName}}.sln</command>
 	</Command>
 	<Command>
 	    <type>Custom</type>
@@ -96,10 +96,10 @@ and provide local deployment of required files. The general idea behind that is 
 
 If you add new DNN extension to your solution using *R7.Dnn.Templates*, you probably only need to:
 
-1. Name your project file with the *[[SolutionName]]* prefix like *[[SolutionName]]_MyNewExtension*. 
+1. Name your project file with the *{{SolutionName}}* prefix like *{{SolutionName}}_MyNewExtension*. 
 
 2. Set new project output path the same as for main project output path. 
-   Generally it will be `../[[SolutionName]]/bin` or `../[[SolutionName]]/bin/$(Configuration)`.
+   Generally it will be `../{{SolutionName}}/bin` or `../{{SolutionName}}/bin/$(Configuration)`.
 
 3. Merge new project's `.SqlDataProvider` files, `.dnn` manifest file (plus all files, referenced in the manifest -
    generally, it's `license.htm` and `releaseNotes.htm`) contents into the similar files from main project.
