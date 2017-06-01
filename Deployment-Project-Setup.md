@@ -96,7 +96,7 @@ and provide local deployment of required files. The general idea behind that is 
 
 If you add new DNN extension to your solution using *R7.Dnn.Templates*, you probably only need to:
 
-1. Name your project file with the *{{SolutionName}}* prefix like *{{SolutionName}}_MyNewExtension*. 
+1. Name your project file with the `{{SolutionName}}` prefix like `{{SolutionName}}_MyNewExtension`. 
 
 2. Set new project output path the same as for main project output path. 
    Generally it will be `../{{SolutionName}}/bin` or `../{{SolutionName}}/bin/$(Configuration)`.
