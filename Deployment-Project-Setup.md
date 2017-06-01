@@ -4,7 +4,7 @@ This template uses MSBuild to create install packages and deploy files locally,
 but due to template engine limitations it will require some changes 
 to be made manually in the project file.
 
-1. Open `${ProjectName}.csproj` in text editor or open it from IDE (*Display Options > Show All Files*). 
+1. Open project file (`.csproj`) in text editor or open it from IDE (*Display Options > Show All Files*). 
 
 Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag with the following code:
 
@@ -28,9 +28,9 @@ Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag
 4. Add reference to the main project. This will ensure that deploy project won't start in case of build errors
    in the main project and also that deploy project will build last.
 
-5. Optionally, to enable custom build commands from ${ProjectName} project context menu, insert following code
+5. Optionally, to enable custom build commands from deployment project context menu, insert following code
    inside the `<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">` tag
-   in the `${ProjectName}.csproj`:
+   in the project file (replace [[SolutionName]] with name of your solution):
 
 ```XML
 <!-- Begin snippet -->
@@ -39,22 +39,22 @@ Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag
         <Command>
 	        <type>Custom</type>
 	        <name>Build Only</name>
-	        <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableAfterBuild=false ../${SolutionName}.sln</command>
+	        <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableAfterBuild=false ../[[SolutionName]].sln</command>
         </Command>
         <Command>
 			<type>Custom</type>
 			<name>Do Local Deploy</name>
-			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=false /p:EnableInstallPackage=false /p:EnableLocalDeploy=true ../${SolutionName}.sln</command>
+			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=false /p:EnableInstallPackage=false /p:EnableLocalDeploy=true ../[[SolutionName]].sln</command>
 		</Command>
 		<Command>
 			<type>Custom</type>
 			<name>Make Install Package</name>
-			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=true /p:EnableLocalDeploy=false ../${SolutionName}.sln</command>
+			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=true /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
 		</Command>
 		<Command>
 			<type>Custom</type>
 			<name>Run Tests</name>
-			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=false /p:EnableLocalDeploy=false ../${SolutionName}.sln</command>
+			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=false /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
 		</Command>
 		<Command>
 			<type>Custom</type>
