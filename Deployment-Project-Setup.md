@@ -8,7 +8,7 @@ to be made manually in the project file.
 
 Replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag with the following code:
 
-```MSBuild
+```XML
 <!-- Begin snippet -->
 <Import Project="__Settings.targets" />
 <Import Project="__Defaults.targets" />
