@@ -1,10 +1,9 @@
 ## Initial setup of deploy project
 
-This template uses MSBuild to create install packages and deploy files locally,
-but due to template engine limitations it will require some changes 
-to be made manually in the project file.
+The deployment project template use MSBuild to create install packages and deploy files to DNN install location,
+but due to template engine limitations it will require some changes to be made manually in a project file.
 
-1. Open deployment project file (`.csproj`) in text editor, replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag with the following code:
+1. Open deployment project file (e.g. `Deploy.csproj`) in a text editor, replace <Import Project="../packages/.../MSBuild.Community.Tasks.Targets" /> tag with the following code:
 
 ```XML
 <!-- Begin snippet -->
@@ -35,31 +34,31 @@ to be made manually in the project file.
 <CustomCommands>
     <CustomCommands>
         <Command>
-	        <type>Custom</type>
-	        <name>Build Only</name>
-	        <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableAfterBuild=false ../[[SolutionName]].sln</command>
+	    <type>Custom</type>
+	    <name>Build Only</name>
+	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableAfterBuild=false ../[[SolutionName]].sln</command>
         </Command>
         <Command>
-			<type>Custom</type>
-			<name>Do Local Deploy</name>
-			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=false /p:EnableInstallPackage=false /p:EnableLocalDeploy=true ../[[SolutionName]].sln</command>
-		</Command>
-		<Command>
-			<type>Custom</type>
-			<name>Make Install Package</name>
-			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=true /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
-		</Command>
-		<Command>
-			<type>Custom</type>
-			<name>Run Tests</name>
-			<command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=false /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
-		</Command>
-		<Command>
-			<type>Custom</type>
-			<name>Re-deploy Assets</name>
-			<command>msbuild /p:Configuration=${ProjectConfigName} /p:LocalDeployIncludeBinaries=false /p:EnableTests=false LocalDeploy.targets</command>
-		</Command>
-	</CustomCommands>
+	    <type>Custom</type>
+	    <name>Do Local Deploy</name>
+	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=false /p:EnableInstallPackage=false /p:EnableLocalDeploy=true ../[[SolutionName]].sln</command>
+	</Command>
+        <Command>
+	    <type>Custom</type>
+	    <name>Make Install Package</name>
+            <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=true /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
+	</Command>
+	<Command>
+	    <type>Custom</type>
+	    <name>Run Tests</name>
+	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=false /p:EnableLocalDeploy=false ../[[SolutionName]].sln</command>
+	</Command>
+	<Command>
+	    <type>Custom</type>
+            <name>Re-deploy Assets</name>
+	    <command>msbuild /p:Configuration=${ProjectConfigName} /p:LocalDeployIncludeBinaries=false /p:EnableTests=false LocalDeploy.targets</command>
+	</Command>
+    </CustomCommands>
 </CustomCommands>
 <!-- End snippet -->
 ```
