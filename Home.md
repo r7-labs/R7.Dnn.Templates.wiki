@@ -2,3 +2,4 @@
 
 - [[Deployment Project Setup]]
 - [[SkinObject Usage]]
+- [[Addins Quicksheet]]
