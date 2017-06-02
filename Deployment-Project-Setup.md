@@ -3,7 +3,7 @@
 The deployment project template use MSBuild to create install packages and deploy files to DNN install location,
 but due to template engine limitations it will require some changes to be made manually in a project file.
 
-1. Open deployment project file (e.g. `Deploy.csproj`) in a text editor, replace `<Import Project="../packages/.../MSBuild.Community.Tasks.Targets" />` tag with the following code:
+1. Open deployment project file (e.g. `Deploy.csproj`) in a text editor and insert following code just after last `<Import Project="...">` tag:
 
 ```XML
 <!-- Begin snippet -->
