@@ -7,7 +7,7 @@
 - [Publishing an Addin](http://www.monodevelop.com/developers/articles/publishing-an-addin/)
 - [Mono Addins Wiki](https://github.com/mono/mono-addins/wiki)
 - [AddinMaker Wiki](https://github.com/mhutch/MonoDevelop.AddinMaker/wiki)
-
+- [The Command System](http://www.monodevelop.com/developers/articles/the-command-system/)
 ## Source Code Links
 
 - [MonoDevelop Stock Icons](https://github.com/mono/monodevelop/blob/master/main/src/core/MonoDevelop.Ide/ExtensionModel/StockIcons.addin.xml)
