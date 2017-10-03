@@ -40,8 +40,13 @@ but due to template engine limitations it will require some changes to be made m
         </Command>
         <Command>
 	    <type>Custom</type>
-	    <name>Do Local Deploy</name>
+	    <name>Build &amp; Deploy</name>
 	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=false /p:EnableInstallPackage=false /p:EnableLocalDeploy=true ../{{SolutionName}}.sln</command>
+	</Command>
+        <Command>
+	    <type>Custom</type>
+            <name>Re-deploy</name>
+	    <command>msbuild /p:Configuration=${ProjectConfigName} /p:EnableTests=false LocalDeploy.targets</command>
 	</Command>
         <Command>
 	    <type>Custom</type>
@@ -52,11 +57,6 @@ but due to template engine limitations it will require some changes to be made m
 	    <type>Custom</type>
 	    <name>Run Tests</name>
 	    <command>msbuild /t:Build /p:Configuration=${ProjectConfigName} /p:EnableTests=true /p:EnableInstallPackage=false /p:EnableLocalDeploy=false ../{{SolutionName}}.sln</command>
-	</Command>
-	<Command>
-	    <type>Custom</type>
-            <name>Re-deploy Assets</name>
-	    <command>msbuild /p:Configuration=${ProjectConfigName} /p:LocalDeployIncludeBinaries=false /p:EnableTests=false LocalDeploy.targets</command>
 	</Command>
     </CustomCommands>
 </CustomCommands>
