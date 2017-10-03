@@ -1,0 +1,47 @@
+= Addins Quicksheet
+
+== Docs
+
+* http://www.monodevelop.com/developers/articles/project-templates/[Project Templates]
+* http://www.monodevelop.com/developers/articles/creating-a-simple-add-in/[Creating a Simple Add-in]
+* http://www.monodevelop.com/developers/articles/publishing-an-addin/[Publishing an Addin]
+* https://github.com/mono/mono-addins/wiki[Mono Addins Wiki]
+* https://github.com/mhutch/MonoDevelop.AddinMaker/wiki[AddinMaker Wiki]
+* http://www.monodevelop.com/developers/articles/the-command-system/[The Command System]
+
+== Source Code Links
+
+* https://github.com/mono/monodevelop/blob/master/main/src/core/MonoDevelop.Ide/ExtensionModel/StockIcons.addin.xml[MonoDevelop Stock Icons]
+* https://github.com/mono/monodevelop/blob/master/main/src/addins/Xml/schemas/MonoDevelopAddIn.xsd[MonoDevelop Addin Schema]
+
+=== Project Templates
+
+* https://github.com/mono/monodevelop/tree/master/main/src/addins/AspNet/Templates/Projects
+* https://github.com/MonoGame/MonoGame/tree/develop/IDE/MonoDevelop/MonoDevelop.MonoGame/templates
+* https://github.com/picoe/Eto/tree/develop/Source/Addins/Eto.Addin.XamarinStudio/Templates/Projects
+
+=== Template Variables
+
+* ${ProjectName}
+* ${SafeProjectName}
+* ${SolutionName}
+* ${ProjectRelativeDirectory}
+* ${Language}
+* ${LanguageExtension}
+* ${Namespace}
+* ${RootNamespace}
+* ${FullName}
+* ${EscapedIdentifier}
+* ${AuthorEmail}
+* ${AuthorName}
+* ${AuthorCopyright}
+* ${AuthorTrademark}
+* ${AuthorCompany}
+* ${AssemblyInfoVersion}
+* ${Name}
+* ${Directory}
+* ${FileName}
+* ${FileNameWithoutExtension}
+* ${AspNetLanguage}
+* ${AspNetMaster}
+* ${AspNetMasterContent}
