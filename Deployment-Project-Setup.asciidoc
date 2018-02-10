@@ -77,7 +77,7 @@ but due to template engine limitations it will require some changes to be made m
 == Initial setup of DNN installation
 
 1. Module projects require *R7.Dnn.Extensions* library installed. Get install package from 
-   [here](https://github.com/roman-yagodin/R7.Dnn.Extensions/releases), go to *Host > Extensions*
+   https://github.com/roman-yagodin/R7.Dnn.Extensions/releases[here], go to *Host > Extensions*
    on your DNN website and install it.
 
 2. Then install your newly created extension from install package in the same way.
