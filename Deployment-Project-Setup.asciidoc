@@ -89,8 +89,8 @@ but due to template engine limitations it will require some changes to be made m
 
 * Use *Release* configuration to build install package.
 
-* If you added custom build commands, you can invoke *Re-deploy assets* command to deploy modified project files
-  to DNN install, excluding binaries. This will save you a bunch of time.
+* If you added custom build commands, you can invoke *Re-deploy* command to deploy modified project files
+  to DNN install, including modified binaries. This will save you a bunch of time.
 
 == Extending solution
 
